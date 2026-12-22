@@ -1,23 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowUpRight, HeartHandshake, ShieldCheck, Sprout, GraduationCap, BriefcaseBusiness, Newspaper, MapPin } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PortraitPlaceholder, TextLink, Conversation, Pending } from '@/components/campaign/site';
+import { pageHead } from '@/lib/campaign';
+export const Route = createFileRoute('/')({ head: () => pageHead('People First. A Better Bahati.', 'Meet Hon. Kelvin Migongo, DCP aspirant for Member of Parliament, Bahati Constituency, Nakuru County, Kenya, 2027. KIJANA NGUVU MPYA.', '/'), component: Home });
+function Home() { return <>
+<section className="hero wrap"><div className="hero-copy-area"><p className="eyebrow"><span className="green-dash" /> PEOPLE FIRST. A BETTER BAHATI.</p><h1>KIJANA<br />NGUVU<br /><span className="slogan-outline">MPYA<span className="text-primary">.</span></span></h1><h2 className="hero-name">HON. KELVIN MIGONGO</h2><p className="hero-role">Aspirant for Member of Parliament</p><p className="hero-location"><MapPin size={13} /> Bahati Constituency <span>│</span> <b>2027</b></p><p className="hero-copy">Fresh energy. A people-first outlook.<br />A conversation about the Bahati we want to see.</p><div className="hero-actions"><Button asChild size="lg"><Link to="/vision">Explore the vision <ArrowUpRight size={16} /></Link></Button><TextLink to="/about">Meet Kelvin</TextLink></div><div className="hero-party"><span>DCP</span><span>Democracy for the Citizens Party</span></div></div><div className="hero-visual"><PortraitPlaceholder /><div className="visual-tag">New energy. <span>For Bahati.</span></div></div></section>
+<section className="wrap pillars-strip" aria-label="Confirmed campaign pillars"><div className="pillar"><span className="pillar-icon"><HeartHandshake size={21} strokeWidth={1.5} /></span><div><h2>People First</h2><p>People at the heart of the conversation.</p></div></div><div className="pillar"><span className="pillar-icon"><ShieldCheck size={21} strokeWidth={1.5} /></span><div><h2>Accountability</h2><p>Representation that welcomes scrutiny.</p></div></div><div className="pillar"><span className="pillar-icon"><Sprout size={21} strokeWidth={1.5} /></span><div><h2>A Better Bahati</h2><p>A shared direction for our constituency.</p></div></div></section>
+<section className="section wrap intro-grid"><div><p className="eyebrow"><span className="green-dash" /> THE PERSON. THE PURPOSE.</p><h2>Rooted in people.<br />Looking ahead.</h2></div><div className="prose"><p>Hon. Kelvin Migongo is an aspirant for Member of Parliament for Bahati Constituency, Nakuru County, in 2027, under the Democracy for the Citizens Party (DCP).</p><p>“KIJANA NGUVU MPYA” brings a fresh-energy outlook to three clear pillars: People First, Accountability and A Better Bahati.</p><TextLink to="/about">Get to know Kelvin</TextLink></div></section>
+<section className="section subtle-section"><div className="wrap"><div className="section-heading"><div><p className="eyebrow"><span className="green-dash" /> A CONVERSATION ABOUT OUR FUTURE</p><h2>What could a better Bahati look like?</h2></div><TextLink to="/vision">View all proposed areas</TextLink></div><div className="vision-preview">{[{icon:GraduationCap,title:'Education & opportunity',text:'Education and youth opportunities as areas for community discussion.'},{icon:Sprout,title:'Livelihoods & agriculture',text:'The everyday priorities of farming households and local livelihoods.'},{icon:BriefcaseBusiness,title:'Enterprise & employment',text:'The needs of local businesses and people seeking work.'}].map((item,i)=><article className="editorial-card" key={item.title}><div className="card-top"><item.icon size={27} strokeWidth={1.4} /><span>0{i+1}</span></div><Pending>Proposed area</Pending><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><p className="section-note">These are proposed discussion areas, not confirmed pledges, budgets or achievements.</p></div></section>
+<section className="section wrap home-news"><div><p className="eyebrow"><span className="green-dash" /> FROM THE CAMPAIGN</p><h2>The latest, without the noise.</h2><p>A space for verified updates and approved stories. No events or announcements have been supplied yet.</p><TextLink to="/news">Visit the newsroom</TextLink></div><div className="news-pending"><Newspaper size={34} strokeWidth={1.3} /><div><h3>Verified updates will appear here.</h3><p>Awaiting approved campaign news. Follow the linked social channels for posts published by Kelvin.</p></div></div></section><Conversation />
+</>; }

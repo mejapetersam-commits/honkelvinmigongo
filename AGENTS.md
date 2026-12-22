@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with shared campaign navigation in the root layout, so each content page is independently accessible.
+- Keep client-safe validation in src/lib/contact.ts and privileged feedback processing in a server function, so private submissions never become public reads.
+- Store feedback in Lovable Cloud and notify the project owner after successful persistence, so delivery failure does not lose the message.
