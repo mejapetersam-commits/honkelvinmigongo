@@ -1,7 +1,7 @@
 export const navigation = [
   { label: 'Home', to: '/' }, { label: 'About', to: '/about' },
   { label: 'Vision', to: '/vision' }, { label: 'Bahati', to: '/bahati' },
-  { label: 'Accountability', to: '/accountability' }, { label: 'News', to: '/news' },
+  { label: 'News', to: '/news' },
   { label: 'Gallery', to: '/gallery' }, { label: 'Contact', to: '/contact' },
 ] as const;
 export const socials = { instagram: 'https://www.instagram.com/its.hon.kelvin_migongo/', facebook: 'https://www.facebook.com/migongo' };
