@@ -1,6 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Images } from 'lucide-react';
-import { PageIntro, PortraitPlaceholder, Conversation } from '@/components/campaign/site';
+import { PageIntro, Conversation } from '@/components/campaign/site';
 import { pageHead } from '@/lib/campaign';
-export const Route = createFileRoute('/gallery')({ head: () => pageHead('Campaign Gallery', 'A gallery reserved for real, approved campaign photographs and the supplied portraits of Hon. Kelvin Migongo. Artwork is awaiting upload.', '/gallery'), component: Gallery });
-function Gallery() { return <><PageIntro label="IN PICTURES" title="The story," accent="in real moments.">A home for approved portraits and authentic campaign photography. Only real, supplied content belongs here.</PageIntro><section className="section wrap"><div className="editorial-meta"><span>APPROVED IMAGERY</span><span>Artwork awaiting upload</span></div><div className="gallery-grid"><article><PortraitPlaceholder compact /><div className="gallery-caption"><h2>Campaign portrait artwork</h2><p>Image placeholder · supplied white-shirt portrait not accessible yet.</p></div></article><article><PortraitPlaceholder formal compact /><div className="gallery-caption"><h2>Formal portrait artwork</h2><p>Image placeholder · supplied African-print portrait not accessible yet.</p></div></article></div><div className="gallery-note"><Images size={30} strokeWidth={1.3} /><div><h2>More photographs, only when approved.</h2><p>No community or event photographs have been supplied. There are no invented campaign events, crowds or endorsements in this preview.</p></div></div></section><Conversation /></>; }
+export const Route = createFileRoute('/gallery')({ head: () => pageHead('Campaign Gallery', 'Photographs and campaign artwork of Hon. Kelvin Migongo, DCP aspirant for Bahati 2027.', '/gallery'), component: Gallery });
+const photos = [
+ { src: 'kelvin-portrait', alt: 'Hon. Kelvin Migongo in a blue waistcoat and tie', w: 460, h: 700 },
+ { src: 'vote-poster', alt: 'Campaign poster: Kelvin Migongo, MP Bahati 2027', w: 414, h: 414 },
+ { src: 'kelvin-rally', alt: 'Kelvin Migongo speaking into a microphone at a campaign event', w: 480, h: 584 },
+ { src: 'education-poster', alt: 'Campaign poster: Free education is possible', w: 414, h: 414 },
+ { src: 'kelvin-handshake', alt: 'Kelvin Migongo shaking hands outdoors', w: 400, h: 486 },
+];
+function Gallery() { return <><PageIntro label="IN PICTURES" title="The story," accent="in real moments.">A home for approved portraits and authentic campaign photography. Only real, supplied content belongs here.</PageIntro><section className="section wrap"><div className="gallery-grid">{photos.map(photo => <img key={photo.src} src={`/images/${photo.src}.jpg`} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" />)}</div></section><Conversation /></>; }
